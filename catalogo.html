@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Productos · La Fantasía de Carmen</title>
+  <link rel="icon" href="images/favicon.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Design tokens (idénticos a index.html) ── */
+    :root {
+      --cream:    #faf6f0;
+      --sand:     #f0e8d8;
+      --rose:     #d4857a;
+      --rose-dk:  #b5605a;
+      --sage:     #7a9e8a;
+      --sage-lt:  #b8d4c4;
+      --warm-dk:  #3d2e26;
+      --warm-md:  #7a5c4e;
+      --warm-lt:  #c4a090;
+      --text:     #2e2018;
+      --text-sub: #7a6055;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='transparent'/%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23c4a09040'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── INSTAGRAM BAR ── */
+    .ig-bar {
+      background: linear-gradient(90deg, #833ab4, #c13584, #e1306c, #fd1d1d, #f56040);
+      color: #fff;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      transition: filter 0.2s;
+    }
+    .ig-bar:hover { filter: brightness(1.1); }
+    .ig-bar svg { flex-shrink: 0; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--warm-lt);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--warm-dk);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--warm-md);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] { color: var(--rose); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      position: relative;
+      padding: 4rem 2rem 3rem;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70vw;
+      height: 70vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sage-lt) 0%, transparent 65%);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .page-header-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: var(--warm-dk);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-header h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .page-header p {
+      color: var(--text-sub);
+      font-weight: 300;
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Decorative stitch under title */
+    .stitch-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem auto 0;
+      max-width: 260px;
+    }
+
+    .stitch-divider::before,
+    .stitch-divider::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg, var(--rose) 0, var(--rose) 6px, transparent 6px, transparent 12px
+      );
+      opacity: 0.5;
+    }
+
+    .stitch-divider span {
+      font-size: 1rem;
+    }
+
+    /* ── FILTERS ── */
+    .filters-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0 2rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .filter-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      font-weight: 700;
+      margin-right: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.35rem 1rem;
+      border-radius: 2px;
+      border: 1.5px solid var(--warm-lt);
+      background: transparent;
+      color: var(--warm-md);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    /* ── CATALOGUE TABLE WRAPPER ── */
+    .catalogue-wrap {
+      position: relative;
+      z-index: 1;
+      padding: 0 2rem 5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ── TABLE ── */
+    .product-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(61,46,38,0.08);
+    }
+
+    /* Head */
+    .product-table thead tr {
+      background: var(--warm-dk);
+      color: var(--cream);
+    }
+
+    .product-table thead th {
+      padding: 1rem 1.25rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .product-table thead th:nth-child(3),
+    .product-table thead th:nth-child(4) { text-align: center; }
+
+    /* Body rows */
+    .product-table tbody tr {
+      border-bottom: 1px solid var(--sand);
+      transition: background 0.18s;
+    }
+
+    .product-table tbody tr:last-child { border-bottom: none; }
+
+    .product-table tbody tr:hover { background: var(--cream); }
+
+    /* Alternating subtle tint */
+    .product-table tbody tr:nth-child(even) { background: #fdf9f4; }
+    .product-table tbody tr:nth-child(even):hover { background: var(--cream); }
+
+    .product-table td {
+      padding: 1rem 1.25rem;
+      vertical-align: middle;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    /* Photo cell */
+    .td-photo {
+      width: 110px;
+      padding: 0.6rem 0.75rem 0.6rem 1.25rem !important;
+    }
+
+    .td-photo .photo-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--sand);
+      border: 1px solid var(--warm-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .td-photo .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .product-table tbody tr:hover .td-photo .photo-wrap img {
+      transform: scale(1.07);
+    }
+
+    /* Placeholder when no image */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--warm-lt);
+      background: var(--sand);
+    }
+
+    /* Product name */
+    .td-name { min-width: 160px; }
+
+    .prod-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--warm-dk);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .prod-desc {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      font-weight: 300;
+      line-height: 1.4;
+    }
+
+    /* Category pill */
+    .td-cat { text-align: center; white-space: nowrap; }
+
+    .cat-pill {
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      border-radius: 2px;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: var(--sand);
+      color: var(--warm-md);
+      border: 1px solid var(--warm-lt);
+    }
+
+    /* Price cell */
+    .td-price {
+      text-align: right;
+      white-space: nowrap;
+      min-width: 90px;
+    }
+
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--rose-dk);
+    }
+
+    .price-unit {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      display: block;
+      font-weight: 300;
+      margin-top: -0.1rem;
+    }
+
+    /* Notes / availability */
+    .td-notes { min-width: 140px; }
+    .note-tag {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 2px;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .note-avail   { background: #d4f0e0; color: #2e7d52; }
+    .note-order   { background: #fde8c8; color: #8a5010; }
+    .note-limited { background: #fde0e0; color: #8a2020; }
+
+    /* ADD ROW (insert-row button) */
+    .add-row-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      padding: 0.65rem 1.4rem;
+      border: 1.5px dashed var(--warm-lt);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--warm-md);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      justify-content: center;
+    }
+    .add-row-btn:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+      background: rgba(212, 133, 122, 0.05);
+    }
+
+    /* ── TABLE COUNT ── */
+    .table-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .table-count {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      letter-spacing: 0.06em;
+    }
+
+    .table-count strong {
+      color: var(--warm-dk);
+      font-weight: 700;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--sand);
+      border-top: 1px solid var(--warm-lt);
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--warm-dk);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--warm-lt);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .td-notes { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .catalogue-wrap, .filters-bar { padding-left: 1rem; padding-right: 1rem; }
+
+      .product-table { display: block; overflow-x: auto; }
+
+      .td-photo { width: 72px; }
+      .td-photo .photo-wrap { width: 60px; height: 60px; }
+
+      .prod-desc { display: none; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .page-header-inner { animation: fadeUp 0.7s ease both; }
+    .filters-bar        { animation: fadeUp 0.7s 0.15s ease both; }
+    .catalogue-wrap     { animation: fadeUp 0.7s 0.25s ease both; }
+    
+    /* ── LIGHTBOX ── */
+  .lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(61, 46, 38, 0.85);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 88vh;
+  border-radius: 3px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  object-fit: contain;
+  animation: lbIn 0.25s ease both;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.lightbox-close:hover { opacity: 1; }
+
+@keyframes lbIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+  </style>
+
+  <script>
+    function openContact() {
+      const u = 'hola';
+      const d = 'lafantasiadecarmen.es';
+      window.location.href = 'mailto:' + u + '@' + d;
+    }
+
+    /* ── Filter logic ── */
+    function filterTable(cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+
+      document.querySelectorAll('.product-table tbody tr').forEach(row => {
+        const rowCat = row.dataset.cat || '';
+        row.style.display = (cat === 'all' || rowCat === cat) ? '' : 'none';
+      });
+      updateCount();
+    }
+    const mes = new Date().getMonth() + 1;
+    const MOSTRAR_NAVIDAD = mes >= 11 || mes === 1;
+
+    function updateCount() {
+      const visible = [...document.querySelectorAll('.product-table tbody tr')]
+        .filter(r => r.style.display !== 'none').length;
+      const el = document.getElementById('prod-count');
+      if (el) el.textContent = visible;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get('cat');
+      if (!MOSTRAR_NAVIDAD) {
+        document.querySelectorAll('[data-cat="navidad"]').forEach(r => r.remove());
+        document.querySelector('.filter-btn[onclick*="navidad"]').remove();
+      }
+      if (cat) {
+        // Activate the matching filter button
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.toggle('active', b.textContent.trim().toLowerCase() === cat ||
+            b.getAttribute('onclick')?.includes("'" + cat + "'"));
+        });
+        // Hide rows that don't match
+        document.querySelectorAll('.product-table tbody tr').forEach(row => {
+          row.style.display = (row.dataset.cat === cat) ? '' : 'none';
+        });
+      }
+      updateCount();
+    });
+  </script>
+</head>
+<body>
+
+  <!-- INSTAGRAM BAR -->
+  <a class="ig-bar" href="https://www.instagram.com/lafantasiade_carmen/" target="_blank" rel="noopener">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+    </svg>
+    Síguenos en Instagram · @lafantasiadecarmen
+  </a>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">La Fantasía de Carmen</a>
+    <ul class="nav-links">
+      <li><a href="index.html#categorias">Colecciones</a></li>
+      <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+      <li><a href="index.html#sobre">Sobre mí</a></li>
+      <li><a href="#" onclick="openContact(); return false;">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="page-header-inner">
+      <p class="page-eyebrow">Nuestros productos</p>
+      <h1>Catálogo de <em>precios</em></h1>
+      <p>Cada artículo está hecho a mano con cariño. Consulta disponibilidad y precios, o escríbenos para encargar tu pieza personalizada.</p>
+      <div class="stitch-divider"><span>✂️</span></div>
+    </div>
+  </header>
+
+  <!-- FILTERS -->
+  <div class="filters-bar">
+    <span class="filter-label">Filtrar:</span>
+    <button class="filter-btn active" onclick="filterTable('all')">Todos</button>
+    <button class="filter-btn" onclick="filterTable('amigurumi')">Amigurumi</button>
+    <button class="filter-btn" onclick="filterTable('bolsas')">Bolsas</button>
+    <button class="filter-btn" onclick="filterTable('fundas')">Fundas</button>
+    <button class="filter-btn" onclick="filterTable('camisas')">Camisas</button>
+    <button class="filter-btn" onclick="filterTable('bebe')">Bebé</button>
+    <button class="filter-btn" onclick="filterTable('navidad')">Navidad</button>
+  </div>
+
+  <!-- TABLE -->
+  <main class="catalogue-wrap">
+
+    <div class="table-meta">
+      <p class="table-count">Mostrando <strong id="prod-count">—</strong> productos</p>
+    </div>
+
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>Foto</th>
+          <th>Producto</th>
+          <th>Categoría</th>
+          <th style="text-align:right;">Precio</th>
+          <th>Disponibilidad</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- ── AMIGURUMI ── -->
+        <tr data-cat="amigurumi">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <img src="images/amigurumi.jpg" alt="Oso amigurumi" />
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Oso amigurumi</span>
+            <span class="prod-desc">Tejido a ganchillo, relleno hipoalergénico. Aprox. 15 cm.</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Amigurumi</span></td>
+          <td class="td-price">
+            <span class="price-amount">18,00 €</span>
+            <span class="price-unit">unidad</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-avail">Disponible</span></td>
+        </tr>
+
+        <tr data-cat="amigurumi">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <div class="photo-placeholder">🐰</div>
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Conejo amigurumi</span>
+            <span class="prod-desc">Orejas largas, distintos colores disponibles. Aprox. 20 cm.</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Amigurumi</span></td>
+          <td class="td-price">
+            <span class="price-amount">22,00 €</span>
+            <span class="price-unit">unidad</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-order">Por encargo</span></td>
+        </tr>
+
+        <!-- ── BOLSAS ── -->
+        <tr data-cat="bolsas">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <img src="images/bolsas.jpg" alt="Bolsa tote patchwork" />
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Bolsa tote patchwork</span>
+            <span class="prod-desc">Tela 100 % algodón, combinación de estampados. Asa larga.</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Bolsas</span></td>
+          <td class="td-price">
+            <span class="price-amount">35,00 €</span>
+            <span class="price-unit">unidad</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-avail">Disponible</span></td>
+        </tr>
+
+        <tr data-cat="bolsas">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <div class="photo-placeholder">👝</div>
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Bolso bandolera</span>
+            <span class="prod-desc">Cierre de cremallera, bolsillo interior. Correa regulable.</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Bolsas</span></td>
+          <td class="td-price">
+            <span class="price-amount">48,00 €</span>
+            <span class="price-unit">unidad</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-limited">Últimas unidades</span></td>
+        </tr>
+
+        <!-- ── FUNDAS ── -->
+        <tr data-cat="fundas">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <img src="images/fundas.jpg" alt="Funda cojín patchwork" />
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Funda cojín 40×40</span>
+            <span class="prod-desc">Patchwork geométrico, colores cálidos. Cierre de sobre.</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Fundas</span></td>
+          <td class="td-price">
+            <span class="price-amount">28,00 €</span>
+            <span class="price-unit">unidad</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-avail">Disponible</span></td>
+        </tr>
+
+        <tr data-cat="fundas">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <div class="photo-placeholder">🛏️</div>
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Colcha patchwork 90 cm</span>
+            <span class="prod-desc">Cama de 90. Relleno de guata. Lavable a 30 °C.</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Fundas</span></td>
+          <td class="td-price">
+            <span class="price-amount">120,00 €</span>
+            <span class="price-unit">unidad</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-order">Por encargo</span></td>
+        </tr>
+
+        <!-- ── CAMISAS ── -->
+        <tr data-cat="camisas">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <img src="images/camisas.jpg" alt="Camisa patchwork" />
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Camisa patchwork mujer</span>
+            <span class="prod-desc">Tallas S–XL. Telas 100 % algodón. Combinación única.</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Camisas</span></td>
+          <td class="td-price">
+            <span class="price-amount">55,00 €</span>
+            <span class="price-unit">unidad</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-avail">Disponible</span></td>
+        </tr>
+
+        <!-- ── BEBÉ ── -->
+        <tr data-cat="bebe">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <img src="images/bebe.jpg" alt="Manta bebé" />
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Manta bebé patchwork</span>
+            <span class="prod-desc">80×80 cm. Materiales certificados OEKO-TEX. Lavable a 30 °C.</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Bebé</span></td>
+          <td class="td-price">
+            <span class="price-amount">42,00 €</span>
+            <span class="price-unit">unidad</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-avail">Disponible</span></td>
+        </tr>
+
+        <tr data-cat="bebe">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <div class="photo-placeholder">🍼</div>
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Set regalo bebé</span>
+            <span class="prod-desc">Incluye manta + babero + portachupetes. Caja regalo.</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Bebé</span></td>
+          <td class="td-price">
+            <span class="price-amount">65,00 €</span>
+            <span class="price-unit">set</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-order">Por encargo</span></td>
+        </tr>
+
+        <!-- ── NAVIDAD ── -->
+        <tr data-cat="navidad">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <img src="images/navidad.jpg" alt="Adorno navideño" />
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Adorno navideño tejido</span>
+            <span class="prod-desc">Set de 6 piezas surtidas. Árbol, estrella, calcetín, bola…</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Navidad</span></td>
+          <td class="td-price">
+            <span class="price-amount">24,00 €</span>
+            <span class="price-unit">set / 6 uds.</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-limited">Últimas unidades</span></td>
+        </tr>
+
+        <tr data-cat="navidad">
+          <td class="td-photo">
+            <div class="photo-wrap">
+              <div class="photo-placeholder">🎅</div>
+            </div>
+          </td>
+          <td class="td-name">
+            <span class="prod-name">Calcetín navideño grande</span>
+            <span class="prod-desc">Para colgar en la chimenea. Patchwork festivo. 40 cm aprox.</span>
+          </td>
+          <td class="td-cat"><span class="cat-pill">Navidad</span></td>
+          <td class="td-price">
+            <span class="price-amount">16,00 €</span>
+            <span class="price-unit">unidad</span>
+          </td>
+          <td class="td-notes"><span class="note-tag note-avail">Disponible</span></td>
+        </tr>
+<!-- nueva fila: 
+<tr data-cat="CATEGORÍA">
+  <td class="td-photo">
+    <div class="photo-wrap">
+      <img src="images/NOMBRE_FOTO.jpg" alt="Descripción foto" />
+    </div>
+  </td>
+  <td class="td-name">
+    <span class="prod-name">Nombre del producto</span>
+    <span class="prod-desc">Descripción corta del producto.</span>
+  </td>
+  <td class="td-cat"><span class="cat-pill">Categoría</span></td>
+  <td class="td-price">
+    <span class="price-amount">00,00 €</span>
+    <span class="price-unit">unidad</span>
+  </td>
+  <td class="td-notes"><span class="note-tag note-avail">Disponible</span></td>
+</tr>
+-->
+      </tbody>
+    </table>
+
+    <!-- ADD ROW hint -->
+    <button class="add-row-btn" onclick="openContact()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      ¿Quieres encargar algo personalizado? Contáctanos
+    </button>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-logo">La Fantasía de Carmen</p>
+    <p class="footer-tagline">Más que productos, son historias cosidas con amor.</p>
+    <p class="footer-copy">&copy; 2026 La Fantasía de Carmen · Todos los derechos reservados</p>
+  </footer>
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">×</span>
+  <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()" />
+</div>
+
+<script>
+  document.querySelectorAll('.td-photo .photo-wrap img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-img').alt = img.alt;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>
